@@ -60,7 +60,7 @@ def compare_RGA_VS_RGA_V1(F, lo, hi, D=10, max_fe=10000, seeds=range(1, 26)):
     print("===Verification (RGA_V1 vs rga.py for V1) ===")
     print("Func | RGA_V1 median | rga.py (V1) median")
     for fname, f in F.items():
-        err_my = [run_one(my_rga, f, D, lo, hi, s, max_fe)[0] for s in seeds]
+        err_my = [run_one(RGA_V1, f, D, lo, hi, s, max_fe)[0] for s in seeds]
         err_ref = [
             run_one(
                 lambda o, rng: rga(o, rng, xover="linear", mut="nonuniform", b=5.0),
@@ -73,7 +73,7 @@ def compare_RGA_VS_RGA_V1(F, lo, hi, D=10, max_fe=10000, seeds=range(1, 26)):
 def run_all_variants(F, lo, hi, D=10, max_fe=10000, seeds=range(1, 26)):
     algs = {
         "Reference": lambda o, rng: rga(o, rng),
-        "V1 (RGA_V1)": lambda o, rng: RGA(o, rng),
+        "V1 (RGA_V1)": lambda o, rng: RGA_V1(o, rng),
         "V2 (BLX-0.0)": lambda o, rng: rga(o, rng, alpha=0.0),
         "V3 (uniform)": lambda o, rng: rga(o, rng, mut="rand"),
         "V4 (BLX-0.1)": lambda o, rng: rga(o, rng, alpha=0.1),
@@ -88,7 +88,7 @@ def run_all_variants(F, lo, hi, D=10, max_fe=10000, seeds=range(1, 26)):
                 rows.append((alg_name, fname, D, seed, err, fe))
 
     df = pd.DataFrame(rows, columns=["alg", "func", "D", "run", "error", "fe"])
-    df.to_csv("l4_rga_results.csv", index=False)
+    df.to_csv("L4_RGA_V1_results.csv", index=False)
 
     table3 = (
         df.pivot_table(index="alg", columns="func", values="error", aggfunc="median")
@@ -97,6 +97,11 @@ def run_all_variants(F, lo, hi, D=10, max_fe=10000, seeds=range(1, 26)):
     print("\n=== Table 3 Medians (D=10, MaxFE=10000, 25 runs) ===")
     print(table3.to_string(float_format=lambda x: f"{x:.3g}"))
     return df
+
+def run_one(alg_fn, f, D, lo, hi, seed, max_fe=10000):
+    o = Oracle(f, [lo] * D, [hi] * D, max_fe=max_fe)
+    alg_fn(o, np.random.default_rng(seed))
+    return o.best_f, o.fe, o.trace
 if __name__ == "__main__":
     start = time.perf_counter()
     D = 10
