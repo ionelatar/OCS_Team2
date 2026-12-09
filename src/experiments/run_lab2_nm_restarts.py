@@ -3,10 +3,10 @@ import numpy as np
 import pandas as pd
 import time
 
-from oracle import Oracle
-from cec05 import make_cec05
-from NM import nm, nm_restart
-from rs import pure_random_search, localized_random_search
+from src.core.oracle import Oracle
+from src.core.cec05 import make_cec05
+from src.algorithms.nelder_mead import nm, nm_restart
+from src.algorithms.rs import pure_random_search, localized_random_search
 
 
 # Algorithms used in Lab 2

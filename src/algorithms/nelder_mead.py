@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.optimize import minimize
-from oracle import Oracle
-from cec05 import make_cec05
+from src.core.oracle import Oracle
+from src.core.cec05 import make_cec05
 
 
 def nm(o, rng):

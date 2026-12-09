@@ -1,7 +1,7 @@
 import numpy as np
-from oracle import Oracle
-from cec05 import make_cec05
-from de import de
+from src.core.oracle import Oracle
+from src.core.cec05 import make_cec05
+from src.algorithms.differential_evolution.de import de
 
 D = 10
 MaxFE = 10000

@@ -30,9 +30,9 @@ def my_de(oracle, rng, NP=None, F=0.5, CR=0.9):
 
 
 if __name__ == "__main__":
-    from oracle import Oracle
-    from cec05 import make_cec05
-    from de import de
+    from src.core.oracle import Oracle
+    from src.core.cec05 import make_cec05
+    from src.algorithms.differential_evolution.de import de
 
     D = 10
     MaxFE = 10000
