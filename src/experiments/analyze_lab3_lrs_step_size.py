@@ -1,7 +1,7 @@
 import numpy as np
-from oracle import Oracle
-from cec05 import make_cec05
-from rs import localized_random_search
+from src.core.oracle import Oracle
+from src.core.cec05 import make_cec05
+from src.algorithms.rs import localized_random_search
 
 D = 10
 MaxFE = 10000 * D  
