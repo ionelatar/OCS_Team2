@@ -1,21 +1,37 @@
 import numpy as np
 from scipy.optimize import minimize
-from oracle import Oracle
-from cec05 import make_cec05
+from src.core.oracle import Oracle
+from src.core.cec05 import make_cec05
 
 
 def nm(o, rng):
+    try:
+        minimize(
+            o,
+            rng.uniform(o.lb, o.ub),
+            method="Nelder-Mead",
+            options={
+                "maxfev": o.max_fe,
+                "xatol": 1e-12,
+                "fatol": 1e-12,
+            },
+        )
+    except StopIteration:
+        pass
+
+
+def nm_restart(o, rng):
     try:
         while o.fe < o.max_fe:
             minimize(
                 o,
                 rng.uniform(o.lb, o.ub),
-                method="Nelder-Mead",
+                method='Nelder-Mead',
                 options={
-                    "maxfev": o.max_fe - o.fe,
-                    "xatol": 1e-12,
-                    "fatol": 1e-12,
-                },
+                    'maxfev': o.max_fe - o.fe,
+                    'xatol': 1e-12,
+                    'fatol': 1e-12
+                }
             )
     except StopIteration:
         pass

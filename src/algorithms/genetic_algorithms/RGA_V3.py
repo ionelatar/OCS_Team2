@@ -45,8 +45,8 @@ def my_rga(oracle, rng, N=40, pc=0.9, pm=None, alpha=0.5, sel='tournament', elit
     return oracle.best_x, oracle.best_f
 
 if __name__ == "__main__":
-    from oracle import Oracle
-    from cec05 import make_cec05
+    from src.core.oracle import Oracle
+    from src.core.cec05 import make_cec05
 
     D = 10
     MaxFE = 10000

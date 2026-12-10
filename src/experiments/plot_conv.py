@@ -1,6 +1,6 @@
 import numpy as np, matplotlib.pyplot as plt
-from experiment import run_one
-from cec05 import make_cec05
+from src.experiments.run_lab3_rs_sw_rastrigin import run_one
+from src.core.cec05 import make_cec05
 
 D, fname = 10, 'F2'           # the function you choose
 F, (lo, hi) = make_cec05(D)

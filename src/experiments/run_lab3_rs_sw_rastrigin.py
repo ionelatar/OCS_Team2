@@ -1,12 +1,12 @@
 import numpy as np, pandas as pd
-from oracle import Oracle
+from src.core.oracle import Oracle
 from scipy.optimize import minimize
-from cec05 import make_cec05, rastrigin  #your code for CEC2005 or the
-from rs import pure_random_search, localized_random_search #implementations of RS an PRS
-from rs import localized_random_search_restarts, solis_wets
+from src.core.cec05 import make_cec05, rastrigin  
+from src.algorithms.rs import pure_random_search, localized_random_search 
+from src.algorithms.rs import localized_random_search_restarts, solis_wets
 import time
 from scipy.stats import friedmanchisquare, wilcoxon
-from NM import nm
+from src.algorithms.nelder_mead import nm
 
 ALGS = {
     'PRS': pure_random_search,

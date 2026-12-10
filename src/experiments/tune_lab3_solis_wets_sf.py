@@ -1,7 +1,7 @@
 import numpy as np
-from oracle import Oracle
-from cec05 import make_cec05
-from rs import solis_wets
+from src.core.oracle import Oracle
+from src.core.cec05 import make_cec05
+from src.algorithms.rs import solis_wets
 
 print(" Going Further: Solis-Wets Parameters")
 configs = [(5, 3), (3, 1), (10, 5)]

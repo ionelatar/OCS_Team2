@@ -23,7 +23,7 @@ def Shifted_Schwefel_Noise(z, rng=None):
 
 def Schwefel_Global_Optimum_On_Bounds(x, o):
     D = len(x)
-    rng = np.random.default_rng(42) # seed fixat pentru consistență
+    rng = np.random.default_rng(42)
     A = rng.integers(-50, 51, size=(D, D))
     B = A @ o
     return np.max(np.abs(A @ x - B))
