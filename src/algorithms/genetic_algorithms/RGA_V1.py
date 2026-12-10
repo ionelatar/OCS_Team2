@@ -111,7 +111,7 @@ def run_all_variants(F, lo, hi, D=10, max_fe=10000, seeds=range(1, 26)):
     out_csv = RESULTS_DIR / "l4_rga_results.csv"
 
     df = pd.DataFrame(rows, columns=["alg", "func", "D", "run", "error", "fe"])
-    df.to_csv(out_csv, index=False)
+    df.to_csv("L4_RGA_V1_results.csv", index=False)
 
     table3 = (
         df.pivot_table(index="alg", columns="func", values="error", aggfunc="median")
@@ -122,7 +122,10 @@ def run_all_variants(F, lo, hi, D=10, max_fe=10000, seeds=range(1, 26)):
     print(f"\nSaved CSV to: {out_csv}")
     return df
 
-
+def run_one(alg_fn, f, D, lo, hi, seed, max_fe=10000):
+    o = Oracle(f, [lo] * D, [hi] * D, max_fe=max_fe)
+    alg_fn(o, np.random.default_rng(seed))
+    return o.best_f, o.fe, o.trace
 if __name__ == "__main__":
     start = time.perf_counter()
     D = 10
