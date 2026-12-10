@@ -4,11 +4,11 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.stats import friedmanchisquare, wilcoxon
 
-from oracle import Oracle
-from cec05 import make_cec05
-from rga import rga
-from DE import DE
-from rs import solis_wets
+from core.oracle import Oracle
+from core.cec05 import make_cec05
+from src.algorithms.genetic_algorithms.rga import rga
+from algorithms.differential_evolution.DE import DE
+from src.algorithms.rs import solis_wets
 
 
 def pad_trace(trace, max_fe):
