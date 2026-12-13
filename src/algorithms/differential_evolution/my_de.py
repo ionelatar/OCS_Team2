@@ -32,7 +32,7 @@ def my_de(oracle, rng, NP=None, F=0.5, CR=0.9):
 if __name__ == "__main__":
     from src.core.oracle import Oracle
     from src.core.cec05 import make_cec05
-    from src.algorithms.differential_evolution.de import de
+    from src.algorithms.differential_evolution import DE
 
     D = 10
     MaxFE = 10000
@@ -51,6 +51,6 @@ if __name__ == "__main__":
             e_my.append(o1.best_f)
 
             o2 = Oracle(f, [lo]*D, [hi]*D, max_fe=MaxFE)
-            de(o2, np.random.default_rng(seed))
+            DE.de(o2, np.random.default_rng(seed))
             e_ref.append(o2.best_f)
         print(f"{fname:4s} | {np.median(e_my):.3e} | {np.median(e_ref):.3e}")
