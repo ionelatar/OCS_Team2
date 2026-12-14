@@ -1,0 +1,6 @@
+Algorithm,Average rank,Wilcoxon p vs best,Holm-adjusted p,Effect size median(best - other)
+A1: ACO_R (default),2.2,(best),(best),0.0
+A2: ACO_R (tuned),2.4,5.2097e-01,1.0000e+00,-9.6679e-26
+A3: Solis-Wets,3.4,4.2445e-03,1.2734e-02,-3.7103e-13
+A4: RGA (ref.),4.4,5.8351e-20,2.3340e-19,-1.2287e+02
+A5: DE/current-to-best/1/bin,2.6,6.2652e-01,1.0000e+00,-1.4154e-09
