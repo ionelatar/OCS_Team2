@@ -40,6 +40,13 @@ def aco_r(oracle, rng, k=50, m=10, q=0.5, xi=0.85):
         keep = np.argsort(allF, kind="stable")[:k]
         A, fA = allX[keep], allF[keep]
     return A[0], fA[0]
+
+    def aco(o, rng):
+        try:
+            aco_r(o, rng)
+        except StopIteration:
+            pass
+            
 if __name__ == "__main__":
     # Minimal stand-in for the Lab 1 Oracle, for testing only.
     class Oracle:
